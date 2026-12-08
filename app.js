@@ -11,6 +11,185 @@
     ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
     : null;
 
+  // Translations (English / Thai)
+  const I18N = {
+    en: {
+      appTitle: 'NBB School Portal',
+      loginSubtitle: 'Sign in with your school account',
+      emailLabel: 'Email',
+      passwordLabel: 'Password',
+      passwordPlaceholder: 'Enter your password',
+      signIn: 'Sign In',
+      signingIn: 'Signing in...',
+      loginFooter: 'Accounts are managed by your school administrator.',
+      signOut: 'Sign Out',
+      todaysStatus: "Today's Status",
+      schoolLocationCheck: 'School Location Check',
+      refreshGps: 'Refresh GPS',
+      gpsHint: 'Must be within {radius}m (1km) of school to Start or End work. You can mark Absent from anywhere.',
+      optionalNote: 'Optional Note',
+      notePlaceholder: 'e.g. Arrived early, sick leave, doctor visit...',
+      startWork: 'Start Work',
+      endWork: 'End Work',
+      markAbsentToday: 'Mark Absent Today',
+      myPlannedAbsences: 'My Planned Absences',
+      openCalendar: 'Open Calendar',
+      noUpcomingAbsences: 'No upcoming planned absences.',
+      remove: 'Remove',
+      calSub: 'Tap a day to mark or view planned absences.',
+      weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      myAbsenceLegend: 'My absence',
+      staffAbsentLegend: 'Staff absent',
+      calReasonPlaceholder: 'Reason for absence (optional)',
+      markThisDayAbsent: 'Mark This Day Absent',
+      cancelMyAbsence: 'Cancel My Absence on This Day',
+      noAbsencesOnDate: 'No staff absences scheduled for this date.',
+      statusWorking: 'Working',
+      statusLeft: 'Ended Day',
+      statusAbsent: 'Absent',
+      statusOff: 'Not Started',
+      liveStaffStatus: 'Live Staff Status',
+      allStaff: 'All Staff',
+      upcomingPlannedAbsences: 'Upcoming Planned Absences',
+      recentActivityLogs: 'Recent Activity Logs',
+      latest50: 'Latest 50',
+      navMyDay: 'My Day',
+      navCalendar: 'Calendar',
+      navOverview: 'Overview',
+      navAdmin: 'Admin',
+      hiName: 'Hi, {name}',
+      readyForToday: 'Ready for today.',
+      updatedAt: 'Updated {time}',
+      accountNotLinked: 'Account not linked',
+      askAdminLink: 'Ask your admin to add your profile to the teachers table.',
+      gpsNotSupported: 'GPS not supported on this browser.',
+      gpsPermissionDenied: 'Location permission denied. Please allow GPS access.',
+      gpsUnavailable: 'Unable to get your current location.',
+      gpsChecking: 'Checking your GPS location...',
+      gpsNotSet: 'School GPS coordinates not set yet (Admin must set them).',
+      gpsTapRefresh: 'Tap Refresh GPS to verify your location.',
+      gpsAtSchool: 'At school ({dist}m away — within {radius}m)',
+      gpsTooFar: 'Too far ({dist}m away — must be within {radius}m)',
+      gpsTooFarError: 'You must be within the school radius to perform this action.',
+      statusUpdated: 'Status updated to "{status}"!',
+      noStaffInCategory: 'No staff in this category.',
+      noLogsYet: 'No attendance logs yet.',
+      plannedBadge: 'Planned',
+      absentBadge: 'Absent',
+      noReason: 'No reason provided',
+      plannedAbsenceDefault: 'Planned absence',
+      fromSchool: '{dist}m from school'
+    },
+    th: {
+      appTitle: 'พอร์ทัลโรงเรียน NBB',
+      loginSubtitle: 'เข้าสู่ระบบด้วยบัญชีโรงเรียนของคุณ',
+      emailLabel: 'อีเมล',
+      passwordLabel: 'รหัสผ่าน',
+      passwordPlaceholder: 'กรอกรหัสผ่านของคุณ',
+      signIn: 'เข้าสู่ระบบ',
+      signingIn: 'กำลังเข้าสู่ระบบ...',
+      loginFooter: 'บัญชีผู้ใช้จัดการโดยผู้ดูแลระบบของโรงเรียน',
+      signOut: 'ออกจากระบบ',
+      todaysStatus: 'สถานะวันนี้',
+      schoolLocationCheck: 'ตรวจสอบตำแหน่งโรงเรียน',
+      refreshGps: 'รีเฟรช GPS',
+      gpsHint: 'ต้องอยู่ในระยะ {radius} ม. (1 กม.) จากโรงเรียนเพื่อเริ่มหรือเลิกงาน สามารถแจ้งลาได้จากทุกที่',
+      optionalNote: 'หมายเหตุ (ไม่บังคับ)',
+      notePlaceholder: 'เช่น มาถึงก่อนเวลา, ลาป่วย, ไปพบแพทย์...',
+      startWork: 'เริ่มงาน',
+      endWork: 'เลิกงาน',
+      markAbsentToday: 'แจ้งลาวันนี้',
+      myPlannedAbsences: 'วันลาที่วางแผนไว้',
+      openCalendar: 'เปิดปฏิทิน',
+      noUpcomingAbsences: 'ยังไม่มีวันลาที่วางแผนไว้',
+      remove: 'ลบ',
+      calSub: 'แตะวันที่เพื่อแจ้งลาล่วงหน้าหรือดูรายชื่อผู้ลา',
+      weekdays: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'],
+      myAbsenceLegend: 'วันลาของฉัน',
+      staffAbsentLegend: 'ครู/บุคลากรลา',
+      calReasonPlaceholder: 'เหตุผลการลา (ไม่บังคับ)',
+      markThisDayAbsent: 'แจ้งลาวันนี้',
+      cancelMyAbsence: 'ยกเลิกวันลาของฉันวันนี้',
+      noAbsencesOnDate: 'ไม่มีผู้แจ้งลาในวันนี้',
+      statusWorking: 'กำลังทำงาน',
+      statusLeft: 'เลิกงานแล้ว',
+      statusAbsent: 'ลา / ขาดงาน',
+      statusOff: 'ยังไม่เริ่มงาน',
+      liveStaffStatus: 'สถานะบุคลากรล่าสุด',
+      allStaff: 'ทั้งหมด',
+      upcomingPlannedAbsences: 'วันลาล่วงหน้าที่จะถึง',
+      recentActivityLogs: 'ประวัติการลงเวลาล่าสุด',
+      latest50: '50 รายการล่าสุด',
+      navMyDay: 'วันนี้',
+      navCalendar: 'ปฏิทิน',
+      navOverview: 'ภาพรวม',
+      navAdmin: 'ผู้ดูแล',
+      hiName: 'สวัสดี, {name}',
+      readyForToday: 'พร้อมสำหรับวันนี้',
+      updatedAt: 'อัปเดตเมื่อ {time}',
+      accountNotLinked: 'ยังไม่ได้เชื่อมบัญชี',
+      askAdminLink: 'กรุณาติดต่อผู้ดูแลเพื่อเพิ่มบัญชีของคุณในตารางครู',
+      gpsNotSupported: 'เบราว์เซอร์นี้ไม่รองรับ GPS',
+      gpsPermissionDenied: 'ไม่ได้รับอนุญาตเข้าถึงตำแหน่ง กรุณาเปิดสิทธิ์ GPS',
+      gpsUnavailable: 'ไม่สามารถดึงตำแหน่งปัจจุบันได้',
+      gpsChecking: 'กำลังตรวจสอบตำแหน่ง GPS...',
+      gpsNotSet: 'ยังไม่ได้ตั้งค่าพิกัดโรงเรียน',
+      gpsTapRefresh: 'แตะ รีเฟรช GPS เพื่อตรวจสอบตำแหน่ง',
+      gpsAtSchool: 'อยู่ที่โรงเรียน (ห่าง {dist} ม. — อยู่ในระยะ {radius} ม.)',
+      gpsTooFar: 'อยู่ไกลเกินไป (ห่าง {dist} ม. — ต้องอยู่ในระยะ {radius} ม.)',
+      gpsTooFarError: 'คุณต้องอยู่ในระยะที่กำหนดของโรงเรียนเพื่อทำรายการนี้',
+      statusUpdated: 'อัปเดตสถานะเป็น "{status}" แล้ว!',
+      noStaffInCategory: 'ไม่มีบุคลากรในหมวดนี้',
+      noLogsYet: 'ยังไม่มีประวัติการลงเวลา',
+      plannedBadge: 'ลาล่วงหน้า',
+      absentBadge: 'ลา',
+      noReason: 'ไม่ได้ระบุเหตุผล',
+      plannedAbsenceDefault: 'แจ้งลาล่วงหน้า',
+      fromSchool: 'ห่างโรงเรียน {dist} ม.'
+    }
+  };
+
+  function getLang() {
+    return localStorage.getItem('nbb_lang') === 'th' ? 'th' : 'en';
+  }
+
+  function t(key, vars = {}) {
+    const lang = getLang();
+    const str = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    if (typeof str !== 'string') return str;
+    return str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{${k}}`));
+  }
+
+  function applyStaticTranslations() {
+    const lang = getLang();
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+
+    const wdEl = $('cal-weekdays');
+    if (wdEl) {
+      wdEl.innerHTML = t('weekdays').map((d) => `<span>${d}</span>`).join('');
+    }
+
+    const label = lang === 'th' ? 'EN' : 'ไทย';
+    if ($('lang-toggle-btn')) $('lang-toggle-btn').textContent = label;
+    if ($('lang-toggle-login')) $('lang-toggle-login').textContent = label;
+  }
+
+  function toggleLanguage() {
+    const next = getLang() === 'en' ? 'th' : 'en';
+    localStorage.setItem('nbb_lang', next);
+    applyStaticTranslations();
+    if (state.session) {
+      renderAll();
+    }
+  }
+
   // Application State
   const state = {
     session: null,
@@ -61,7 +240,8 @@
 
   function formatTime(iso) {
     if (!iso) return '';
-    return new Date(iso).toLocaleString([], {
+    const locale = getLang() === 'th' ? 'th-TH' : [];
+    return new Date(iso).toLocaleString(locale, {
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
@@ -71,7 +251,8 @@
 
   function formatDatePretty(isoDate) {
     const [y, m, d] = isoDate.split('-').map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString([], {
+    const locale = getLang() === 'th' ? 'th-TH' : [];
+    return new Date(y, m - 1, d).toLocaleDateString(locale, {
       weekday: 'short',
       month: 'short',
       day: 'numeric',
@@ -81,10 +262,10 @@
 
   function statusLabel(status) {
     switch (status) {
-      case 'working': return 'Working';
-      case 'left': return 'Ended Day';
-      case 'absent': return 'Absent';
-      default: return 'Not Started';
+      case 'working': return t('statusWorking');
+      case 'left': return t('statusLeft');
+      case 'absent': return t('statusAbsent');
+      default: return t('statusOff');
     }
   }
 
@@ -152,10 +333,7 @@
           resolve();
         },
         (err) => {
-          const msg =
-            err.code === 1
-              ? 'Location permission denied. Please allow GPS access.'
-              : 'Unable to get your current location.';
+          const msg = err.code === 1 ? t('gpsPermissionDenied') : t('gpsUnavailable');
           state.gps = { lat: null, lng: null, distance: null, error: msg, checking: false };
           renderGPS();
           resolve();
@@ -250,19 +428,19 @@
   function renderHome() {
     const me = state.me;
     if (!me) {
-      $('my-greeting').textContent = 'Account not linked';
-      $('my-status-detail').textContent = 'Ask your admin to add your profile to the teachers table.';
+      $('my-greeting').textContent = t('accountNotLinked');
+      $('my-status-detail').textContent = t('askAdminLink');
       return;
     }
 
-    $('my-greeting').textContent = `Hi, ${me.teacher_name}`;
+    $('my-greeting').textContent = t('hiName', { name: me.teacher_name });
     const badge = $('my-status-badge');
     badge.textContent = statusLabel(me.status);
     badge.className = `badge badge-${me.status}`;
 
-    const updated = me.updated_at ? `Updated ${formatTime(me.updated_at)}` : '';
-    const notePart = me.note ? ` • Note: ${me.note}` : '';
-    $('my-status-detail').textContent = `${updated}${notePart}` || 'Ready for today.';
+    const updated = me.updated_at ? t('updatedAt', { time: formatTime(me.updated_at) }) : '';
+    const notePart = me.note ? ` • ${me.note}` : '';
+    $('my-status-detail').textContent = `${updated}${notePart}` || t('readyForToday');
 
     // My upcoming absences
     const today = toISODate(new Date());
@@ -271,7 +449,7 @@
     );
     const listEl = $('my-upcoming-absences');
     if (mine.length === 0) {
-      listEl.innerHTML = '<div class="muted">No upcoming planned absences.</div>';
+      listEl.innerHTML = `<div class="muted">${escapeHtml(t('noUpcomingAbsences'))}</div>`;
     } else {
       listEl.innerHTML = mine
         .map(
@@ -279,9 +457,9 @@
           <div class="list-item">
             <div class="list-item-main">
               <div class="list-item-title">${escapeHtml(formatDatePretty(a.absence_date))}</div>
-              <div class="list-item-sub">${escapeHtml(a.reason || 'No reason provided')}</div>
+              <div class="list-item-sub">${escapeHtml(a.reason || t('noReason'))}</div>
             </div>
-            <button class="btn btn-ghost btn-sm" data-remove-absence="${escapeHtml(a.id)}" type="button">Remove</button>
+            <button class="btn btn-ghost btn-sm" data-remove-absence="${escapeHtml(a.id)}" type="button">${escapeHtml(t('remove'))}</button>
           </div>`
         )
         .join('');
@@ -290,13 +468,13 @@
 
   function renderGPS() {
     const radius = state.school.radius_meters || 1000;
-    $('gps-radius-label').textContent = radius;
+    $('gps-hint').textContent = t('gpsHint', { radius });
     const textEl = $('gps-status-text');
     const startBtn = $('btn-start-work');
     const endBtn = $('btn-end-work');
 
     if (state.school.latitude == null || state.school.longitude == null) {
-      textEl.textContent = 'School GPS coordinates not set yet (Admin must set them).';
+      textEl.textContent = t('gpsNotSet');
       textEl.className = 'gps-text gps-far';
       startBtn.disabled = true;
       endBtn.disabled = true;
@@ -304,7 +482,7 @@
     }
 
     if (state.gps.checking) {
-      textEl.textContent = 'Checking your GPS location...';
+      textEl.textContent = t('gpsChecking');
       textEl.className = 'gps-text';
       startBtn.disabled = true;
       endBtn.disabled = true;
@@ -320,7 +498,7 @@
     }
 
     if (state.gps.distance == null) {
-      textEl.textContent = 'Tap Refresh GPS to verify your location.';
+      textEl.textContent = t('gpsTapRefresh');
       textEl.className = 'gps-text';
       startBtn.disabled = true;
       endBtn.disabled = true;
@@ -329,8 +507,8 @@
 
     const ok = isWithinSchoolRadius();
     textEl.textContent = ok
-      ? `At school (${state.gps.distance}m away — within ${radius}m)`
-      : `Too far (${state.gps.distance}m away — must be within ${radius}m)`;
+      ? t('gpsAtSchool', { dist: state.gps.distance, radius })
+      : t('gpsTooFar', { dist: state.gps.distance, radius });
     textEl.className = `gps-text ${ok ? 'gps-ok' : 'gps-far'}`;
     startBtn.disabled = !ok || !state.me;
     endBtn.disabled = !ok || !state.me;
@@ -339,7 +517,8 @@
   function renderCalendar() {
     const { year, month, selectedDate } = state.calendar;
     const monthDate = new Date(year, month, 1);
-    $('cal-month-label').textContent = monthDate.toLocaleDateString([], {
+    const locale = getLang() === 'th' ? 'th-TH' : [];
+    $('cal-month-label').textContent = monthDate.toLocaleDateString(locale, {
       month: 'long',
       year: 'numeric'
     });
@@ -384,12 +563,12 @@
     const reasonInput = $('cal-reason-input');
 
     if (myAbsenceOnDay) {
-      toggleBtn.textContent = 'Cancel My Absence on This Day';
+      toggleBtn.textContent = t('cancelMyAbsence');
       toggleBtn.className = 'btn btn-danger-outline btn-full';
       reasonInput.value = myAbsenceOnDay.reason || '';
       reasonInput.disabled = true;
     } else {
-      toggleBtn.textContent = 'Mark This Day Absent';
+      toggleBtn.textContent = t('markThisDayAbsent');
       toggleBtn.className = 'btn btn-primary btn-full';
       reasonInput.disabled = false;
     }
@@ -397,7 +576,7 @@
     const allOnDay = state.plannedAbsences.filter((a) => a.absence_date === selectedDate);
     const dayList = $('cal-day-list');
     if (allOnDay.length === 0) {
-      dayList.innerHTML = '<div class="muted">No staff absences scheduled for this date.</div>';
+      dayList.innerHTML = `<div class="muted">${escapeHtml(t('noAbsencesOnDate'))}</div>`;
     } else {
       dayList.innerHTML = allOnDay
         .map(
@@ -405,9 +584,9 @@
           <div class="list-item">
             <div class="list-item-main">
               <div class="list-item-title">${escapeHtml(a.teacher_name)}</div>
-              <div class="list-item-sub">${escapeHtml(a.reason || 'Planned absence')}</div>
+              <div class="list-item-sub">${escapeHtml(a.reason || t('plannedAbsenceDefault'))}</div>
             </div>
-            <span class="badge badge-absent">Absent</span>
+            <span class="badge badge-absent">${escapeHtml(t('absentBadge'))}</span>
           </div>`
         )
         .join('');
@@ -435,7 +614,7 @@
 
     $('manager-staff-list').innerHTML =
       filtered.length === 0
-        ? '<div class="muted">No staff in this category.</div>'
+        ? `<div class="muted">${escapeHtml(t('noStaffInCategory'))}</div>`
         : filtered
             .map(
               (t) => `
@@ -453,26 +632,26 @@
     const upcoming = state.plannedAbsences.filter((a) => a.absence_date >= today);
     $('manager-planned-list').innerHTML =
       upcoming.length === 0
-        ? '<div class="muted">No upcoming planned absences.</div>'
+        ? `<div class="muted">${escapeHtml(t('noUpcomingAbsences'))}</div>`
         : upcoming
             .map(
               (a) => `
               <div class="list-item">
                 <div class="list-item-main">
                   <div class="list-item-title">${escapeHtml(a.teacher_name)} — ${escapeHtml(formatDatePretty(a.absence_date))}</div>
-                  <div class="list-item-sub">${escapeHtml(a.reason || 'No reason provided')}</div>
+                  <div class="list-item-sub">${escapeHtml(a.reason || t('noReason'))}</div>
                 </div>
-                <span class="badge badge-absent">Planned</span>
+                <span class="badge badge-absent">${escapeHtml(t('plannedBadge'))}</span>
               </div>`
             )
             .join('');
 
     $('manager-logs-list').innerHTML =
       state.logs.length === 0
-        ? '<div class="muted">No attendance logs yet.</div>'
+        ? `<div class="muted">${escapeHtml(t('noLogsYet'))}</div>`
         : state.logs
             .map((l) => {
-              const dist = l.distance_meters != null ? ` • ${l.distance_meters}m from school` : '';
+              const dist = l.distance_meters != null ? ` • ${t('fromSchool', { dist: l.distance_meters })}` : '';
               const note = l.note ? ` • "${escapeHtml(l.note)}"` : '';
               return `
                 <div class="list-item">
@@ -520,7 +699,7 @@
 
     if (!state.me) return;
     if (requireGPS && !isWithinSchoolRadius()) {
-      showAlert(feedback, 'You must be within the school radius to perform this action.', 'error');
+      showAlert(feedback, t('gpsTooFarError'), 'error');
       return;
     }
 
@@ -562,7 +741,7 @@
     }
 
     $('status-note').value = '';
-    showAlert(feedback, `Status updated to "${statusLabel(newStatus)}"!`, 'success');
+    showAlert(feedback, t('statusUpdated', { status: statusLabel(newStatus) }), 'success');
     await loadAllData();
   }
 
@@ -590,13 +769,16 @@
 
   // Event Listeners
   function bindEvents() {
+    $('lang-toggle-btn').addEventListener('click', toggleLanguage);
+    $('lang-toggle-login').addEventListener('click', toggleLanguage);
+
     $('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!sb) return;
       hideAlert($('login-error'));
       const btn = $('login-btn');
       btn.disabled = true;
-      btn.textContent = 'Signing in...';
+      btn.textContent = t('signingIn');
 
       const { error } = await sb.auth.signInWithPassword({
         email: $('login-email').value.trim(),
@@ -604,7 +786,7 @@
       });
 
       btn.disabled = false;
-      btn.textContent = 'Sign In';
+      btn.textContent = t('signIn');
 
       if (error) {
         showAlert($('login-error'), error.message, 'error');
@@ -715,6 +897,7 @@
 
   // Init
   async function init() {
+    applyStaticTranslations();
     bindEvents();
 
     if (!isConfigured) {

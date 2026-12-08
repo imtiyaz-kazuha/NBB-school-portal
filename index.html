@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563EB" />
+  <title>NBB School Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen center-screen">
+      <div class="spinner"></div>
+      <p class="muted">Loading NBB School Portal...</p>
+    </div>
+
+    <!-- Sign-In Screen (No Sign Up) -->
+    <div id="login-screen" class="screen center-screen hidden">
+      <div class="login-card">
+        <div class="brand-badge">NBB</div>
+        <h1>NBB School Portal</h1>
+        <p class="muted subtitle">Sign in with your school account</p>
+
+        <div id="config-warning" class="alert alert-warning hidden">
+          <strong>Setup needed:</strong> Add your Supabase <code>anon</code> key in <code>config.js</code> before signing in.
+        </div>
+
+        <form id="login-form" class="stack-md">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" autocomplete="email" placeholder="nbb.teacher1@school.local" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          </div>
+          <div id="login-error" class="alert alert-error hidden"></div>
+          <button type="submit" id="login-btn" class="btn btn-primary btn-lg btn-full">
+            Sign In
+          </button>
+        </form>
+        <p class="login-footer muted">Accounts are managed by your school administrator.</p>
+      </div>
+    </div>
+
+    <!-- Authenticated Main App -->
+    <div id="main-screen" class="hidden">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <div class="brand-dot">NBB</div>
+            <div>
+              <div id="header-school-name" class="topbar-title">NBB School</div>
+              <div id="header-user-meta" class="topbar-sub">Loading...</div>
+            </div>
+          </div>
+          <button id="signout-btn" class="btn btn-ghost btn-sm" title="Sign Out">
+            Sign Out
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="container">
+        <!-- TAB 1: My Day (Teacher / Staff Attendance & GPS Check-In) -->
+        <section id="tab-home" class="tab-panel">
+          <!-- Current Status Card -->
+          <div class="card status-hero">
+            <div class="status-hero-top">
+              <span class="label-sm">Today's Status</span>
+              <span id="my-status-badge" class="badge badge-off">Not Started</span>
+            </div>
+            <h2 id="my-greeting">Hello!</h2>
+            <p id="my-status-detail" class="muted">Tap Start Work when you arrive at school.</p>
+          </div>
+
+          <!-- GPS Location Status Card -->
+          <div class="card gps-card">
+            <div class="gps-row">
+              <div>
+                <div class="label-sm">School Location Check</div>
+                <div id="gps-status-text" class="gps-text">Checking your distance...</div>
+              </div>
+              <button id="refresh-gps-btn" class="btn btn-outline btn-sm" type="button">
+                Refresh GPS
+              </button>
+            </div>
+            <div id="gps-hint" class="gps-hint muted">
+              Must be within <span id="gps-radius-label">500</span>m of school to Start or End work.
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="card stack-md">
+            <div class="field">
+              <label for="status-note">Optional Note</label>
+              <input id="status-note" type="text" placeholder="e.g. Arrived early, sick leave, doctor visit..." maxlength="140" />
+            </div>
+
+            <div class="action-grid">
+              <button id="btn-start-work" class="btn btn-success btn-xl" type="button">
+                <span class="btn-icon">▶</span>
+                <span>Start Work</span>
+              </button>
+              <button id="btn-end-work" class="btn btn-info btn-xl" type="button">
+                <span class="btn-icon">■</span>
+                <span>End Work</span>
+              </button>
+            </div>
+
+            <button id="btn-mark-absent" class="btn btn-danger-outline btn-lg btn-full" type="button">
+              Mark Absent Today
+            </button>
+            <div id="action-feedback" class="alert hidden"></div>
+          </div>
+
+          <!-- Quick Upcoming Absences -->
+          <div class="card">
+            <div class="card-header">
+              <h3>My Planned Absences</h3>
+              <button id="goto-calendar-btn" class="btn btn-ghost btn-sm" type="button">Open Calendar</button>
+            </div>
+            <div id="my-upcoming-absences" class="list-stack"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Calendar (Schedule Absent Days & View Team Absences) -->
+        <section id="tab-calendar" class="tab-panel hidden">
+          <div class="card">
+            <div class="cal-header">
+              <button id="cal-prev-btn" class="btn btn-outline btn-sm" type="button" aria-label="Previous month">‹</button>
+              <h2 id="cal-month-label">Month Year</h2>
+              <button id="cal-next-btn" class="btn btn-outline btn-sm" type="button" aria-label="Next month">›</button>
+            </div>
+            <p class="muted cal-sub">Tap a day to mark or view planned absences.</p>
+
+            <div class="cal-weekdays">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="cal-grid" class="cal-grid"></div>
+
+            <div class="cal-legend">
+              <span><i class="dot dot-mine"></i> My absence</span>
+              <span><i class="dot dot-team"></i> Staff absent</span>
+            </div>
+          </div>
+
+          <!-- Selected Date Details -->
+          <div id="cal-day-panel" class="card stack-md">
+            <div class="card-header">
+              <h3 id="cal-selected-date-label">Select a date</h3>
+            </div>
+            <div id="cal-my-absence-controls" class="stack-sm">
+              <input id="cal-reason-input" type="text" placeholder="Reason for absence (optional)" maxlength="140" />
+              <button id="cal-toggle-absence-btn" class="btn btn-primary btn-full" type="button">
+                Mark This Day Absent
+              </button>
+            </div>
+            <div id="cal-day-list" class="list-stack"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Manager Overview (Visible to Manager & Admin) -->
+        <section id="tab-manager" class="tab-panel hidden">
+          <div class="stats-grid">
+            <div class="stat-card stat-working">
+              <div id="stat-working" class="stat-num">0</div>
+              <div class="stat-label">Working</div>
+            </div>
+            <div class="stat-card stat-left">
+              <div id="stat-left" class="stat-num">0</div>
+              <div class="stat-label">Ended Day</div>
+            </div>
+            <div class="stat-card stat-absent">
+              <div id="stat-absent" class="stat-num">0</div>
+              <div class="stat-label">Absent</div>
+            </div>
+            <div class="stat-card stat-off">
+              <div id="stat-off" class="stat-num">0</div>
+              <div class="stat-label">Not Started</div>
+            </div>
+          </div>
+
+          <div class="card stack-md">
+            <div class="card-header">
+              <h3>Live Staff Status</h3>
+              <select id="manager-filter-status" class="select-sm" aria-label="Filter by status">
+                <option value="all">All Staff</option>
+                <option value="working">Working</option>
+                <option value="left">Ended Day</option>
+                <option value="absent">Absent</option>
+                <option value="off">Not Started</option>
+              </select>
+            </div>
+            <div id="manager-staff-list" class="list-stack"></div>
+          </div>
+
+          <div class="card stack-md">
+            <div class="card-header">
+              <h3>Upcoming Planned Absences</h3>
+            </div>
+            <div id="manager-planned-list" class="list-stack"></div>
+          </div>
+
+          <div class="card stack-md">
+            <div class="card-header">
+              <h3>Recent Activity Logs</h3>
+              <span class="muted label-sm">Latest 50</span>
+            </div>
+            <div id="manager-logs-list" class="list-stack"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Admin Settings (Visible to Admin Only) -->
+        <section id="tab-admin" class="tab-panel hidden">
+          <div class="card stack-md">
+            <h3>School Geofence Settings</h3>
+            <p class="muted">Teachers must be within this radius to tap Start Work or End Work.</p>
+            <form id="school-settings-form" class="stack-sm">
+              <div class="field">
+                <label for="admin-school-name">School Name</label>
+                <input id="admin-school-name" type="text" required />
+              </div>
+              <div class="two-col">
+                <div class="field">
+                  <label for="admin-lat">Latitude</label>
+                  <input id="admin-lat" type="number" step="any" placeholder="e.g. 13.7563" required />
+                </div>
+                <div class="field">
+                  <label for="admin-lng">Longitude</label>
+                  <input id="admin-lng" type="number" step="any" placeholder="e.g. 100.5018" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="admin-radius">Allowed Radius (meters)</label>
+                <input id="admin-radius" type="number" min="50" max="5000" step="10" value="500" required />
+              </div>
+              <div class="action-grid">
+                <button id="admin-use-gps-btn" class="btn btn-outline" type="button">
+                  Use My Location
+                </button>
+                <button id="admin-save-settings-btn" class="btn btn-primary" type="submit">
+                  Save Settings
+                </button>
+              </div>
+              <div id="admin-settings-feedback" class="alert hidden"></div>
+            </form>
+          </div>
+
+          <div class="card stack-md">
+            <h3>Manage Staff Accounts</h3>
+            <p class="muted">Update display names or assign roles (Teacher, Manager, Admin).</p>
+            <div id="admin-staff-list" class="list-stack"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Mobile-First Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Primary Navigation">
+        <button class="nav-item active" data-tab="home" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          <span>My Day</span>
+        </button>
+        <button class="nav-item" data-tab="calendar" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Calendar</span>
+        </button>
+        <button id="nav-manager" class="nav-item hidden" data-tab="manager" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Overview</span>
+        </button>
+        <button id="nav-admin" class="nav-item hidden" data-tab="admin" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          <span>Admin</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -56,15 +56,19 @@ create table if not exists public.planned_absences (
 create table if not exists public.school_settings (
   id integer primary key default 1 check (id = 1),
   school_name text not null default 'NBB School',
-  latitude double precision,
-  longitude double precision,
-  radius_meters integer not null default 500,
+  latitude double precision default 13.853897804820654,
+  longitude double precision default 100.82308815358549,
+  radius_meters integer not null default 1000,
   updated_at timestamptz default now()
 );
 
-insert into public.school_settings (id, school_name, radius_meters)
-values (1, 'NBB School', 500)
-on conflict (id) do nothing;
+insert into public.school_settings (id, school_name, latitude, longitude, radius_meters)
+values (1, 'NBB School', 13.853897804820654, 100.82308815358549, 1000)
+on conflict (id) do update set
+  latitude = excluded.latitude,
+  longitude = excluded.longitude,
+  radius_meters = excluded.radius_meters,
+  updated_at = now();
 
 -- 5. Seed public.teachers for existing auth.users that don't have a row yet
 insert into public.teachers (user_id, teacher_name, role, status)

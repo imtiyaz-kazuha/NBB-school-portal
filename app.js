@@ -20,9 +20,9 @@
     plannedAbsences: [],
     school: {
       school_name: 'NBB School',
-      latitude: null,
-      longitude: null,
-      radius_meters: 500
+      latitude: 13.853897804820654,
+      longitude: 100.82308815358549,
+      radius_meters: 1000
     },
     gps: {
       lat: null,
@@ -168,7 +168,7 @@
   function isWithinSchoolRadius() {
     if (state.school.latitude == null || state.school.longitude == null) return false;
     if (state.gps.distance == null) return false;
-    return state.gps.distance <= (state.school.radius_meters || 500);
+    return state.gps.distance <= (state.school.radius_meters || 1000);
   }
 
   // Data Loading
@@ -186,7 +186,15 @@
     }
     if (logsRes.data) state.logs = logsRes.data;
     if (absencesRes.data) state.plannedAbsences = absencesRes.data;
-    if (settingsRes.data) state.school = settingsRes.data;
+    if (settingsRes.data) {
+      state.school = {
+        ...state.school,
+        ...settingsRes.data,
+        latitude: settingsRes.data.latitude ?? state.school.latitude,
+        longitude: settingsRes.data.longitude ?? state.school.longitude,
+        radius_meters: settingsRes.data.radius_meters || state.school.radius_meters
+      };
+    }
 
     // Recompute GPS distance if we already have coordinates
     if (state.gps.lat != null && state.school.latitude != null && state.school.longitude != null) {
@@ -281,7 +289,7 @@
   }
 
   function renderGPS() {
-    const radius = state.school.radius_meters || 500;
+    const radius = state.school.radius_meters || 1000;
     $('gps-radius-label').textContent = radius;
     const textEl = $('gps-status-text');
     const startBtn = $('btn-start-work');
@@ -484,7 +492,7 @@
     $('admin-school-name').value = state.school.school_name || 'NBB School';
     $('admin-lat').value = state.school.latitude ?? '';
     $('admin-lng').value = state.school.longitude ?? '';
-    $('admin-radius').value = state.school.radius_meters || 500;
+    $('admin-radius').value = state.school.radius_meters || 1000;
 
     $('admin-staff-list').innerHTML = state.teachers
       .map(
@@ -672,7 +680,7 @@
         school_name: $('admin-school-name').value.trim() || 'NBB School',
         latitude: parseFloat($('admin-lat').value),
         longitude: parseFloat($('admin-lng').value),
-        radius_meters: parseInt($('admin-radius').value, 10) || 500,
+        radius_meters: parseInt($('admin-radius').value, 10) || 1000,
         updated_at: new Date().toISOString()
       });
 
